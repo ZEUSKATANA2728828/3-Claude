@@ -3,375 +3,689 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚽ eFootball Tracker - Registre suas Vitórias</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>⚽ eFootball Tracker</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
         }
-        .animate-pulse {
-            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
         }
+        
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #065f46 0%, #059669 50%, #0d9488 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .login-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .trophy-icon {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .login-title {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-subtitle {
+            text-align: center;
+            color: #a7f3d0;
+            margin-bottom: 2rem;
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-label {
+            display: block;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #fbbf24;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Home Page */
+        .home-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .site-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #fbbf24;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
         @keyframes pulse {
             0%, 100% { opacity: 1; }
-            50% { opacity: .5; }
+            50% { opacity: 0.5; }
+        }
+        
+        .welcome-text {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-subtitle {
+            color: #c084fc;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-card.wins {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .stat-card.losses {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
+        .stat-card.goals {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+        
+        .stat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+        }
+        
+        .stat-title {
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+        
+        .stat-value {
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .section-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            color: white;
+            font-size: 1.875rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .friend-btn {
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            color: white;
+            padding: 2rem 1rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .friend-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .friend-name {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .friend-stats {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .history-btn {
+            padding: 2rem 1.5rem;
+            border-radius: 1rem;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .history-btn.wins {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        
+        .history-btn.losses {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        
+        .history-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .history-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .history-text {
+            font-size: 1.5rem;
+        }
+        
+        /* Register Page */
+        .register-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #312e81 0%, #7e22ce 50%, #be185d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .register-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .register-title {
+            color: white;
+            font-size: 1.875rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-secondary {
+            background: #4b5563;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-secondary:hover {
+            background: #374151;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-success:hover {
+            transform: scale(1.05);
+        }
+        
+        /* History Page */
+        .history-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+            padding: 2rem 1rem;
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .page-title {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .match-card {
+            border-radius: 1rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .match-card.win {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.3) 100%);
+        }
+        
+        .match-card.loss {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.3) 0%, rgba(220, 38, 38, 0.3) 100%);
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .match-opponent {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .match-date {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .match-score {
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        
+        .match-details {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .match-detail {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .detail-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.875rem;
+        }
+        
+        .detail-value {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .empty-state {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .empty-text {
+            color: white;
+            font-size: 1.25rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .friends-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div id="app"></div>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-box">
+            <div class="trophy-icon">🏆</div>
+            <h1 class="login-title">eFootball Tracker</h1>
+            <p class="login-subtitle">Registre suas vitórias épicas!</p>
+            
+            <div class="input-group">
+                <label class="input-label">👤 Insira seu nome do eFootball!</label>
+                <input 
+                    type="text" 
+                    id="playerNameInput" 
+                    class="input-field" 
+                    placeholder="Seu nome de jogador..."
+                />
+            </div>
+            
+            <button class="btn btn-primary" onclick="handleLogin()">
+                🚀 Entrar no Jogo
+            </button>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="home-page hidden">
+        <div class="container">
+            <div class="header">
+                <div class="site-badge">⚡ Site feito por ⚡</div>
+                <h1 class="welcome-text">Olá, <span id="playerNameDisplay"></span>! 👋</h1>
+                <p class="welcome-subtitle">Pronto para registrar mais vitórias?</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card wins">
+                    <div class="stat-header">
+                        <span class="stat-icon">🏆</span>
+                        <h3 class="stat-title">Vitórias</h3>
+                    </div>
+                    <p class="stat-value" id="totalWins">0</p>
+                </div>
+                
+                <div class="stat-card losses">
+                    <div class="stat-header">
+                        <span class="stat-icon">🎯</span>
+                        <h3 class="stat-title">Derrotas</h3>
+                    </div>
+                    <p class="stat-value" id="totalLosses">0</p>
+                </div>
+                
+                <div class="stat-card goals">
+                    <div class="stat-header">
+                        <span class="stat-icon">⚽</span>
+                        <h3 class="stat-title">Gols Totais</h3>
+                    </div>
+                    <p class="stat-value" id="totalGoals">0</p>
+                </div>
+            </div>
+            
+            <div class="section-box">
+                <h2 class="section-title">➕ Escolha seu adversário</h2>
+                <div class="friends-grid" id="friendsGrid"></div>
+            </div>
+            
+            <div class="history-grid">
+                <button class="history-btn wins" onclick="showHistory('wins')">
+                    <span class="history-icon">🏅</span>
+                    <span class="history-text">Partidas Ganhas</span>
+                </button>
+                
+                <button class="history-btn losses" onclick="showHistory('losses')">
+                    <span class="history-icon">📋</span>
+                    <span class="history-text">Partidas Perdidas</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="register-page hidden">
+        <div class="register-box">
+            <h2 class="register-title">Partida contra <span id="selectedFriendDisplay"></span></h2>
+            
+            <div class="input-group">
+                <label class="input-label">Quantos gols você fez?</label>
+                <input 
+                    type="number" 
+                    id="myGoalsInput" 
+                    class="input-field" 
+                    placeholder="Seus gols..."
+                    style="text-align: center; font-size: 1.5rem;"
+                />
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Quantos gols <span id="friendGoalsLabel"></span> fez?</label>
+                <input 
+                    type="number" 
+                    id="friendGoalsInput" 
+                    class="input-field" 
+                    placeholder="Gols dele..."
+                    style="text-align: center; font-size: 1.5rem;"
+                />
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">📅 Que dia foi esse jogo?</label>
+                <input 
+                    type="date" 
+                    id="matchDateInput" 
+                    class="input-field"
+                />
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showHome()">Voltar</button>
+                <button class="btn btn-success" onclick="submitMatch()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Page -->
+    <div id="historyPage" class="history-page hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showHome()">← Voltar</button>
+            <h1 class="page-title">
+                <span id="historyIcon"></span>
+                <span id="historyTitle"></span>
+            </h1>
+            <div id="matchesList" class="matches-list"></div>
+        </div>
+    </div>
 
     <script>
-        // Sistema de armazenamento local (simulando window.storage)
-        const storage = {
-            get: (key) => {
-                try {
-                    const value = localStorage.getItem(key);
-                    return value ? { key, value } : null;
-                } catch (e) {
-                    return null;
-                }
-            },
-            set: (key, value) => {
-                try {
-                    localStorage.setItem(key, value);
-                    return { key, value };
-                } catch (e) {
-                    return null;
-                }
-            }
-        };
-
         // Estado da aplicação
-        let state = {
+        let appState = {
             currentPage: 'login',
             playerName: '',
             selectedFriend: null,
-            myGoals: '',
-            friendGoals: '',
-            matchDate: '',
             matches: []
         };
 
         const friends = ['Otto', 'Arthur #2', 'Anthony'];
 
-        // Carregar dados salvos
-        function loadData() {
-            const savedPlayer = storage.get('player-name');
-            const savedMatches = storage.get('all-matches');
+        // Inicializar aplicação
+        function init() {
+            loadData();
             
-            if (savedPlayer) {
-                state.playerName = savedPlayer.value;
-                state.currentPage = 'home';
-            }
-            if (savedMatches) {
-                state.matches = JSON.parse(savedMatches.value);
-            }
-            render();
+            // Enter no input de login
+            document.getElementById('playerNameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
         }
 
-        // Função de login
+        // Carregar dados salvos
+        function loadData() {
+            const savedPlayer = localStorage.getItem('playerName');
+            const savedMatches = localStorage.getItem('matches');
+            
+            if (savedPlayer) {
+                appState.playerName = savedPlayer;
+                appState.currentPage = 'home';
+            }
+            
+            if (savedMatches) {
+                appState.matches = JSON.parse(savedMatches);
+            }
+            
+            renderCurrentPage();
+        }
+
+        // Salvar dados
+        function saveData() {
+            localStorage.setItem('playerName', appState.playerName);
+            localStorage.setItem('matches', JSON.stringify(appState.matches));
+        }
+
+        // Login
         function handleLogin() {
             const input = document.getElementById('playerNameInput');
             if (input.value.trim()) {
-                state.playerName = input.value.trim();
-                storage.set('player-name', state.playerName);
-                state.currentPage = 'home';
-                render();
+                appState.playerName = input.value.trim();
+                appState.currentPage = 'home';
+                saveData();
+                renderCurrentPage();
             }
+        }
+
+        // Mostrar home
+        function showHome() {
+            appState.currentPage = 'home';
+            renderCurrentPage();
+        }
+
+        // Selecionar amigo
+        function selectFriend(friendName) {
+            appState.selectedFriend = friendName;
+            appState.currentPage = 'register';
+            renderCurrentPage();
         }
 
         // Enviar partida
-        function handleSubmitMatch() {
-            if (state.myGoals && state.friendGoals && state.matchDate && state.selectedFriend) {
+        function submitMatch() {
+            const myGoals = parseInt(document.getElementById('myGoalsInput').value);
+            const friendGoals = parseInt(document.getElementById('friendGoalsInput').value);
+            const matchDate = document.getElementById('matchDateInput').value;
+            
+            if (!isNaN(myGoals) && !isNaN(friendGoals) && matchDate && appState.selectedFriend) {
                 const newMatch = {
                     id: Date.now(),
-                    friend: state.selectedFriend,
-                    myGoals: parseInt(state.myGoals),
-                    friendGoals: parseInt(state.friendGoals),
-                    date: state.matchDate,
-                    result: parseInt(state.myGoals) > parseInt(state.friendGoals) ? 'win' : 'loss',
-                    timestamp: new Date().toISOString()
-                };
-
-                state.matches.push(newMatch);
-                storage.set('all-matches', JSON.stringify(state.matches));
-
-                state.myGoals = '';
-                state.friendGoals = '';
-                state.matchDate = '';
-                state.selectedFriend = null;
-                state.currentPage = 'home';
-                render();
-            }
-        }
-
-        // Obter estatísticas
-        function getStats(friend) {
-            const friendMatches = state.matches.filter(m => m.friend === friend);
-            const wins = friendMatches.filter(m => m.result === 'win').length;
-            const losses = friendMatches.filter(m => m.result === 'loss').length;
-            const totalGoalsScored = friendMatches.reduce((sum, m) => sum + m.myGoals, 0);
-            const totalGoalsConceded = friendMatches.reduce((sum, m) => sum + m.friendGoals, 0);
-            return { wins, losses, totalGoalsScored, totalGoalsConceded, total: friendMatches.length };
-        }
-
-        // Renderizar página de login
-        function renderLogin() {
-            return `
-                <div class="min-h-screen bg-gradient-to-br from-green-900 via-emerald-800 to-teal-900 flex items-center justify-center p-4">
-                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full shadow-2xl border border-white border-opacity-20">
-                        <div class="text-center mb-8">
-                            <div class="inline-block p-4 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full mb-4">
-                                <span class="text-6xl">🏆</span>
-                            </div>
-                            <h1 class="text-4xl font-bold text-white mb-2">eFootball Tracker</h1>
-                            <p class="text-emerald-200">Registre suas vitórias épicas!</p>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-white font-semibold mb-2 flex items-center gap-2">
-                                    👤 Insira seu nome do eFootball!
-                                </label>
-                                <input
-                                    type="text"
-                                    id="playerNameInput"
-                                    placeholder="Seu nome de jogador..."
-                                    class="w-full px-4 py-3 rounded-xl bg-white bg-opacity-20 border-2 border-white border-opacity-30 text-white placeholder-white placeholder-opacity-60 focus:outline-none focus:border-yellow-400 transition-all"
-                                    onkeypress="if(event.key==='Enter') handleLogin()"
-                                />
-                            </div>
-                            
-                            <button
-                                onclick="handleLogin()"
-                                class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-bold py-3 px-6 rounded-xl hover:from-yellow-500 hover:to-orange-600 transition-all transform hover:scale-105 shadow-lg"
-                            >
-                                🚀 Entrar no Jogo
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Renderizar página home
-        function renderHome() {
-            const totalStats = {
-                wins: state.matches.filter(m => m.result === 'win').length,
-                losses: state.matches.filter(m => m.result === 'loss').length,
-                totalGoals: state.matches.reduce((sum, m) => sum + m.myGoals, 0)
-            };
-
-            return `
-                <div class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-                    <div class="container mx-auto px-4 py-8">
-                        <div class="text-center mb-8">
-                            <div class="flex items-center justify-center gap-2 mb-4">
-                                <span class="text-yellow-400 text-2xl animate-pulse">⚡</span>
-                                <p class="text-yellow-400 font-bold text-xl">Site feito por ⚡</p>
-                            </div>
-                            <h1 class="text-5xl font-bold text-white mb-2">Olá, ${state.playerName}! 👋</h1>
-                            <p class="text-purple-300">Pronto para registrar mais vitórias?</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-6 shadow-xl">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <span class="text-4xl">🏆</span>
-                                    <h3 class="text-white font-bold text-lg">Vitórias</h3>
-                                </div>
-                                <p class="text-5xl font-bold text-white">${totalStats.wins}</p>
-                            </div>
-
-                            <div class="bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl p-6 shadow-xl">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <span class="text-4xl">🎯</span>
-                                    <h3 class="text-white font-bold text-lg">Derrotas</h3>
-                                </div>
-                                <p class="text-5xl font-bold text-white">${totalStats.losses}</p>
-                            </div>
-
-                            <div class="bg-gradient-to-br from-blue-500 to-cyan-600 rounded-2xl p-6 shadow-xl">
-                                <div class="flex items-center gap-3 mb-2">
-                                    <span class="text-4xl">⚽</span>
-                                    <h3 class="text-white font-bold text-lg">Gols Totais</h3>
-                                </div>
-                                <p class="text-5xl font-bold text-white">${totalStats.totalGoals}</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 mb-8 border border-white border-opacity-20">
-                            <h2 class="text-3xl font-bold text-white mb-6 flex items-center gap-3">
-                                ➕ Escolha seu adversário
-                            </h2>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                ${friends.map(friend => {
-                                    const stats = getStats(friend);
-                                    return `
-                                        <button
-                                            onclick="state.selectedFriend='${friend}'; state.currentPage='register'; render();"
-                                            class="bg-gradient-to-br from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-6 px-6 rounded-xl transition-all transform hover:scale-105 shadow-lg"
-                                        >
-                                            <div class="text-2xl mb-3">${friend}</div>
-                                            <div class="text-sm opacity-90">
-                                                ${stats.total > 0 ? `
-                                                    <div class="space-y-1">
-                                                        <div>✅ ${stats.wins} vitórias</div>
-                                                        <div>❌ ${stats.losses} derrotas</div>
-                                                    </div>
-                                                ` : '<div>Nenhuma partida ainda</div>'}
-                                            </div>
-                                        </button>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <button
-                                onclick="state.currentPage='wins'; render();"
-                                class="bg-gradient-to-br from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800 text-white font-bold py-8 px-6 rounded-2xl transition-all transform hover:scale-105 shadow-lg"
-                            >
-                                <span class="text-5xl mb-2 block">🏅</span>
-                                <span class="text-2xl">Partidas Ganhas</span>
-                            </button>
-
-                            <button
-                                onclick="state.currentPage='losses'; render();"
-                                class="bg-gradient-to-br from-red-600 to-pink-700 hover:from-red-700 hover:to-pink-800 text-white font-bold py-8 px-6 rounded-2xl transition-all transform hover:scale-105 shadow-lg"
-                            >
-                                <span class="text-5xl mb-2 block">📋</span>
-                                <span class="text-2xl">Partidas Perdidas</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Renderizar página de registro
-        function renderRegister() {
-            return `
-                <div class="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center p-4">
-                    <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-3xl p-8 max-w-md w-full shadow-2xl border border-white border-opacity-20">
-                        <h2 class="text-3xl font-bold text-white mb-6 text-center">
-                            Partida contra ${state.selectedFriend}
-                        </h2>
-
-                        <div class="space-y-6">
-                            <div>
-                                <label class="block text-white font-semibold mb-2">
-                                    Quantos gols você fez?
-                                </label>
-                                <input
-                                    type="number"
-                                    id="myGoalsInput"
-                                    value="${state.myGoals}"
-                                    oninput="state.myGoals=this.value"
-                                    placeholder="Seus gols..."
-                                    class="w-full px-4 py-3 rounded-xl bg-white bg-opacity-20 border-2 border-white border-opacity-30 text-white placeholder-white placeholder-opacity-60 focus:outline-none focus:border-green-400 transition-all text-2xl text-center font-bold"
-                                />
-                            </div>
-
-                            <div>
-                                <label class="block text-white font-semibold mb-2">
-                                    Quantos gols ${state.selectedFriend} fez?
-                                </label>
-                                <input
-                                    type="number"
-                                    id="friendGoalsInput"
-                                    value="${state.friendGoals}"
-                                    oninput="state.friendGoals=this.value"
-                                    placeholder="Gols dele..."
-                                    class="w-full px-4 py-3 rounded-xl bg-white bg-opacity-20 border-2 border-white border-opacity-30 text-white placeholder-white placeholder-opacity-60 focus:outline-none focus:border-red-400 transition-all text-2xl text-center font-bold"
-                                />
-                            </div>
-
-                            <div>
-                                <label class="block text-white font-semibold mb-2 flex items-center gap-2">
-                                    📅 Que dia foi esse jogo?
-                                </label>
-                                <input
-                                    type="date"
-                                    id="matchDateInput"
-                                    value="${state.matchDate}"
-                                    oninput="state.matchDate=this.value"
-                                    class="w-full px-4 py-3 rounded-xl bg-white bg-opacity-20 border-2 border-white border-opacity-30 text-white focus:outline-none focus:border-yellow-400 transition-all"
-                                />
-                            </div>
-
-                            <div class="flex gap-3">
-                                <button
-                                    onclick="state.currentPage='home'; render();"
-                                    class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all"
-                                >
-                                    Voltar
-                                </button>
-                                <button
-                                    onclick="handleSubmitMatch()"
-                                    class="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-3 px-6 rounded-xl transition-all transform hover:scale-105 shadow-lg"
-                                >
-                                    Enviar
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Renderizar páginas de histórico
-        function renderHistory(type) {
-            const filteredMatches = state.matches
-                .filter(m => m.result === type)
-                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-
-            const isWins = type === 'win';
-            const title = isWins ? 'Partidas Ganhas 🏆' : 'Partidas Perdidas';
-            const emoji = isWins ? '🏆' : '🎯';
-            const gradient = isWins ? 'from-green-600 to-emerald-600' : 'from-red-600 to-pink-600';
-
-            return `
-                <div class="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 p-4">
-                    <div class="container mx-auto max-w-4xl">
-                        <div class="mb-8">
-                            <button
-                                onclick="state.currentPage='home'; render();"
-                                class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-bold py-2 px-6 rounded-xl transition-all mb-4"
-                            >
-                                ← Voltar
-                            </button>
-                            <h1 class="text-4xl font-bold text-white flex items-center gap-3">
-                                <span class="text-5xl">${emoji}</span>
-                                ${title}
-                            </h1>
-                        </div>
-
-                        <div class="space-y-4">
-                            ${filteredMatches.length === 0 ? `
-                                <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl p-8 text-center border border-white border-opacity-20">
-                                    <p class="text-white text-xl">
-                                        ${isWins ? 'Nenhuma vitória registrada ainda!' : 'Nenhuma derrota registrada ainda!'}
-                                    </p>
-                                </div>
-                            ` : filteredMatches.map(match => `
-                                <div class="bg-gradient-to-r ${gradient} bg-opacity-30 backdrop-blur-lg rounded-2xl p-6 border border-white border-opacity-20 shadow-lg">
-                                    <div class="flex justify-between items-start mb-4">
-                                        <div>
-                                            <h3 class="text-2xl font-bold text-white mb-1">
-                                                vs ${match.friend}
-                                            </h3>
-                                            <p class="text-white text-opacity-80 flex items-center gap-2">
-                                                📅 ${new Date(match.date).toLocaleDateString('pt-BR')}
-                                            </p>
-                                        </div>
-                                        <div class="text-right">
-                                            <div class="text-5xl font-bold text-white">
-                                                ${match.myGoals} - ${match.friendGoals}
-                      
+                    friend: appState.selectedFriend,
+       
